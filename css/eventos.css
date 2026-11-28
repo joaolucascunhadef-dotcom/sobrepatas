@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #fdfbf7;
+    color: #333;
+    padding: 30px 15px;
+}
+
+/* Mesma largura e borda do solicitacoes.css */
+.bloco_eventos {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #eadfd5;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #f3d1dc;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topo h2 {
+    color: #AA336A;
+    font-size: 24px;
+}
+
+.voltar {
+    background-color: #AA336A;
+    color: white;
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.voltar:hover {
+    background-color: #882854;
+}
+
+.resumo {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f9f3e8;
+    border: 1px solid #e5d8cc;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+/* Etiqueta igual ao .badge_status do solicitacoes.css */
+.status {
+    background-color: #f3d1dc;
+    color: #AA336A;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.formulario_evento {
+    background-color: #fff;
+    border: 1px solid #e5d8cc;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.formulario_evento h3 {
+    color: #AA336A;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.formulario_evento label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.formulario_evento input,
+.formulario_evento textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e5d8cc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    background-color: #fdfbf7;
+}
+
+.formulario_evento input:focus,
+.formulario_evento textarea:focus {
+    outline: none;
+    border-color: #AA336A;
+    background-color: #fff;
+}
+
+.salvar {
+    background-color: #AA336A;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.salvar:hover {
+    background-color: #882854;
+}
+
+.timeline h3 {
+    color: #AA336A;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0e6dd;
+}
+
+.evento {
+    border-left: 4px solid #AA336A;
+    background-color: #f9f3e8;
+    border-top: 1px solid #e5d8cc;
+    border-right: 1px solid #e5d8cc;
+    border-bottom: 1px solid #e5d8cc;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 14px;
+}
+
+.evento_cabecalho {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: #AA336A;
+    font-size: 14px;
+}
+
+.evento_cabecalho span {
+    font-size: 12px;
+    color: #777;
+}
+
+.evento p {
+    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+}

@@ -176,9 +176,19 @@
        width: 100%;
    }
 
+   .grade_animais {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 20px;
+       justify-content: center;
+       padding: 20px;
+   }
+
+
+
    .aba_animal {
        position: relative;
-       width: 280px;
+       width: 350px;
        max-width: 100%;
        background-color: #f6f5e3;
        border-radius: 5px;
@@ -201,6 +211,8 @@
        display: flex;
        flex-direction: column;
        gap: 4px;
+       justify-content: center;
+       flex: 1;
    }
 
 
@@ -258,6 +270,7 @@
        cursor: pointer;
        transition: background-color 0.2s;
        width: 100%;
+       margin: auto;
    }
 
    .botao_solicitacao:hover {
@@ -437,15 +450,25 @@
 
    .opcONG {
        background-color: #e4bcbc;
-       width: 80%;
+       width: 90%;
        height: 100px;
        display: flex;
        align-items: center;
        justify-content: center;
-       gap: 20px;
+       gap: 10px;
        border-radius: 3px;
+       padding: 10px;
+
 
    }
+
+   .opcONG a {
+       text-align: center;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+
 
    .painelOng h1 {
 
@@ -493,6 +516,44 @@
        }
 
    }
+
+
+   .alerta_sucesso {
+       max-width: 800px;
+       margin: 20px auto 0 auto;
+       padding: 15px 20px;
+       background-color: #d4edda;
+       color: #155724;
+       border-radius: 8px;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       font-weight: bold;
+       font-size: 15px;
+       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+   }
+
+   .alerta_sucesso button {
+       background: none;
+       border: none;
+       color: #155724;
+       font-size: 22px;
+       font-weight: bold;
+       cursor: pointer;
+   }
+
+   @keyframes descerAlerta {
+       from {
+           opacity: 0;
+           transform: translateY(-10px);
+       }
+
+       to {
+           opacity: 1;
+           transform: translateY(0);
+       }
+   }
+
 
    /* Celulares */
    @media (max-width: 600px) {

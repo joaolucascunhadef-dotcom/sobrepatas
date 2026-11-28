@@ -2,14 +2,24 @@
 session_start();
 include 'conexao.php';
 
+// Pega a mensagem da sessão se existir; caso contrário, define como vazio
+$mensagem = $_SESSION['mensagem'] ?? '';
+$corMensagem = $_SESSION['corMensagem'] ?? '';
+
+// Limpa da sessão para não repetir ao recarregar (F5)
+unset($_SESSION['mensagem']);
+unset($_SESSION['corMensagem']);
+
+
 $logado = isset($_SESSION['email']) ? 'true' : 'false';
-$ehFuncionario = (isset($_SESSION['usuario_tipo']) && $_SESSION['usuario_tipo'] == 'funcionario') ? 'true' : 'false';
+$logFuncionario = (isset($_SESSION['usuario_tipo']) && $_SESSION['usuario_tipo'] == 'funcionario') ? 'true' : 'false';
 
 
 $sql = "SELECT a.*, t.nome AS tipo_nome
-        FROM animal a
-        LEFT JOIN tipo_animal t ON a.tipo_animal_id = t.id
-        ORDER BY a.id DESC";
+FROM animal a
+LEFT JOIN tipo_animal t ON a.tipo_animal_id = t.id
+WHERE a.id NOT IN (SELECT animal_id FROM representante WHERE data_fim IS NULL)
+ORDER BY a.id DESC";
 
 $resultado = mysqli_query($conexao, $sql);
 
@@ -22,7 +32,7 @@ $resultado = mysqli_query($conexao, $sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre Patas - Adoção de Animais</title>
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="css/index.css">
 
 
 </head>
@@ -31,15 +41,23 @@ $resultado = mysqli_query($conexao, $sql);
 
     <div class="pagina">
         <header class="banner">
+            <?php if (!empty($mensagem)): ?>
+                <div id="alerta_mensagem" class="alerta_sucesso"
+                    style="color: white; background-color: <?php echo $corMensagem === 'green' ? '#28a745' : '#dc3545'; ?>; border-radius: 4px;">
+                    <span><?php echo htmlspecialchars($mensagem); ?></span>
+                    <button type="button" onclick="this.parentElement.style.display='none'"> X </button>
+                </div>
+            <?php endif; ?>
+
             <div class="login_area">
-                <img class="pata" src="pata.png" alt="Logo pata">
+                <img class="pata" src="uploads/pata.png" alt="Logo pata">
                 <h1 class="titulo">Sobre patas</h1>
             </div>
 
             <?php if (isset($_SESSION['email'])): ?>
                 <a href="logout.php" id="sair" class="sair">Sair</a>
             <?php else: ?>
-                <a href="login.php" id="login" class="login">Login</a>
+                <a href="#" id="login" class="login">Login</a>
             <?php endif; ?>
 
         </header>
@@ -65,60 +83,62 @@ $resultado = mysqli_query($conexao, $sql);
             </div>
         </section>
 
-        <?php
-        while ($animal = mysqli_fetch_assoc($resultado)) {
-            ?>
+        <div class="grade_animais">
+            <?php
+            while ($animal = mysqli_fetch_assoc($resultado)) {
+                ?>
+                <div class="aba_animal" data-tipo="<?php echo $animal['tipo_nome'] == 'Gato' ? 'gato' : 'cao'; ?>">
 
-            <div class="aba_animal" data-tipo="<?php echo $animal['tipo_nome'] == 'Gato' ? 'gato' : 'cao'; ?>">
+                    <?php
+                    if ($logFuncionario == 'true') {
+                        ?>
+                        <a href="excluir.php?id=<?php echo $animal['id']; ?>" class="botao_excluir" title="Excluir">
+                            X
+                        </a>
+                        <?php
+                    }
+                    ?>
+
+                    <img class="foto_animal" src="<?php echo $animal['foto']; ?>" alt="Foto do animal">
+
+                    <div class="info_animal">
+
+                        <div class="info_aba">
+                            <h3 class="nome_animal"><?php echo $animal['nome']; ?></h3>
+
+                            <button type="button" class="botao_favorito" id="fav_<?php echo $animal['id']; ?>"
+                                title="Favoritar">
+                                <img src="uploads/estrela.png" alt="Favoritar">
+                            </button>
+                        </div>
+
+                        <p class="raca_animal"><?php echo $animal['raca']; ?></p>
+                        <p class="descricao_animal"><?php echo $animal['descricao']; ?></p>
+                        <p class="idade_animal"><?php echo $animal['idade']; ?></p>
+                        <p class="sexo_animal"><?php echo $animal['sexo']; ?></p>
+                        <button class="botao_solicitacao" data_id="<?php echo $animal['id']; ?>">Quero Adotar</button>
+
+                    </div>
+                </div>
 
                 <?php
-                if ($ehFuncionario == 'true') {
-                    ?>
-                    <a href="excluir.php?id=<?php echo $animal['id']; ?>" class="botao_excluir" title="Excluir">
-                        X
-                    </a>
-                    <?php
-                }
-                ?>
-
-                <img class="foto_animal" src="<?php echo $animal['foto']; ?>" alt="Foto do animal">
-
-                <div class="info_animal">
-
-                    <div class="info_aba">
-                        <h3 class="nome_animal"><?php echo $animal['nome']; ?></h3>
-
-                        <button class="botao_favorito" id="fav_<?php echo $animal['id'];  ?>" title="Favoritar">
-                            <img src="estrela.png" alt="Favoritar">
-                        </button>
-                    </div>
-
-                    <p class="raca_animal"><?php echo $animal['raca']; ?></p>
-                    <p class="descricao_animal"><?php echo $animal['descricao']; ?></p>
-                    <p class="idade_animal"><?php echo $animal['idade']; ?></p>
-                    <p class="sexo_animal"><?php echo $animal['sexo']; ?></p>
-
-                    <button class="botao_solicitacao">Quero Adotar</button>
-
-                </div>
-            </div>
-
-            <?php
-        }
-        ?>
-
-
+            }
+            ?>
+        </div>
         <?php if (isset($_SESSION['usuario_tipo']) && $_SESSION['usuario_tipo'] == 'funcionario'): ?>
             <div class="painelOng">
-                <h1>Editar dados dos animais</h1>
+                <h1>Gerências administrativas</h1>
                 <br>
                 <br>
                 <div class="opcONG">
-                <a href="criar.php">Adicionar animais</a>
-                
-                <a href="lista.php">Listar animais</a>
+                    <a href="criar.php">Adicionar animais</a>
 
-                <a href="editar.php">Editar dados dos animais</a>
+                    <a href="listar.php">Listar animais</a>
+
+                    <a href="editar.php">Editar dados dos animais</a>
+
+                    <a href="solicitacoes.php">Solicitações de adoção</a> <!-- Novo link -->
+
                 </div>
             </div>
         <?php endif; ?>
@@ -132,18 +152,18 @@ $resultado = mysqli_query($conexao, $sql);
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email">
 
-                    <label for="password">Senha:</label>
+                    <label for="senha">Senha:</label>
                     <input type="password" id="senha" name="senha">
 
                     <button class="loginOK" title="loginOK" name="loginOK">Pronto</button>
-                    <button type="submit" class="criar_contaTutor" name="loginOK" title="Criar Conta">Criar
+                    <button type="button" class="criar_contaTutor" name="criar_contaTutor" title="Criar Conta">Criar
                         conta</button>
-                    <p id="mensagem"></p>
+                    <p id="msgLogin"> </p>
                 </div>
             </form>
 
 
-            <form method="POST" action="cadastrar.php">
+            <for m method="POST" action="cadastrar.php">
                 <div class="criarConta">
                     <button type="button" id="sairConta">X</button>
 
@@ -169,16 +189,18 @@ $resultado = mysqli_query($conexao, $sql);
                     <label for="senhaC2">Confirme sua senha:</label>
                     <input type="password" class="senhaC2" name="senhaC2" required>
 
-                    <button type="submit" class="botaoConta" title="botaoConta">Criar conta</button>
-                    <p id="mensagemCadastro"></p>
+                    <button type="button" class="botaoConta" title="botaoConta">Criar conta</button>
+
                 </div>
-            </form>
+                </form>
         </div>
 
         <script>
             const usuarioLogado = <?php echo $logado; ?>;
-            const ehFuncionario = <?php echo $ehFuncionario; ?>;
+            const logFuncionario = <?php echo $logFuncionario; ?>;
+            const temMensagem = <?php echo !empty($mensagem) ? 'true' : 'false'; ?>;
         </script>
+
         <script src="adocao.js"></script>
 
 </body>

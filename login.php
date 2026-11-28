@@ -1,46 +1,40 @@
 <?php
-include 'conexao.php';
+session_start();
+include("conexao.php"); 
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+// Verifica se o formulário foi enviado
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $emailDigitado = $_POST['email'] ?? '';
+    $senhaDigitada = $_POST['senha'] ?? '';
 
-    if (!empty($_POST['email']) && !empty($_POST['senha'])) {
-
-        $email = filter_input(INPUT_POST, "email", FILTER_VALIDATE_EMAIL);
-        $senhaDigitada = $_POST['senha'];
-
-        if (!$email) {
-            echo "E-mail inválido!";
-            exit;
-        }
-
-        $instrucao = mysqli_prepare(
-            $conexao,
-            "SELECT id, email, senha, tipo FROM pessoa WHERE email = ?"
-        );
-
-        mysqli_stmt_bind_param($instrucao, "s", $email);
-        mysqli_stmt_execute($instrucao);
-
-        $resultado = mysqli_stmt_get_result($instrucao);
+    if (!empty($emailDigitado) && !empty($senhaDigitada)) {
+        
+        $sql = "SELECT id, email, senha, tipo FROM pessoa WHERE email = ?";
+        $stmt = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_bind_param($stmt, "s", $emailDigitado);
+        mysqli_stmt_execute($stmt);
+        $resultado = mysqli_stmt_get_result($stmt);
         $retorno = mysqli_fetch_assoc($resultado);
 
         if ($retorno && password_verify($senhaDigitada, $retorno['senha'])) {
-
-            session_start();
-
             $_SESSION['email'] = $retorno['email'];
             $_SESSION['usuario_tipo'] = $retorno['tipo'];
             $_SESSION['id'] = $retorno['id'];
-            echo "sucesso";
 
+            $_SESSION['mensagem'] = "Login concluído!";
+            $_SESSION['corMensagem'] = "green";
         } else {
-            echo "Usuário ou senha incorretos!";
+            $_SESSION['mensagem'] = "Usuário ou senha incorretos!";
+            $_SESSION['corMensagem'] = "red";
         }
 
     } else {
-        echo "Preencha todos os campos!";
+        $_SESSION['mensagem'] = "Preencha todos os campos!";
+        $_SESSION['corMensagem'] = "orange";
     }
 }
 
 mysqli_close($conexao);
+header("Location: index.php");
+exit();
 ?>
