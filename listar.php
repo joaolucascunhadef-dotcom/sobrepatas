@@ -26,7 +26,7 @@ $animal = mysqli_query($conexao, $sql);
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
     <title>SobrePatas - Lista de Animais</title>
-    <link rel="stylesheet" href="listar.css">
+    <link rel="stylesheet" href="css/listar.css">
     <script>
         ! function () {
             try {

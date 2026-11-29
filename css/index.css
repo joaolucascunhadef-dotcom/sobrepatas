@@ -1,730 +1,561 @@
-   * {
-       box-sizing: border-box;
-   }
-
-   html,
-   body {
-       margin: 0;
-       padding: 0;
-       font-family: 'Arial Narrow', Arial, sans-serif;
-       background-color: rgb(255, 255, 255);
-
-   }
-
-   .pagina {
-       margin: 0;
-       padding: 0;
-       width: 100%;
-   }
-
-   .banner {
-       background-color: #FFFDD0;
-       width: 100%;
-       min-height: 70px;
-       padding: 10px 20px;
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-       margin-bottom: 30px;
-       border-bottom: 1px solid #e6caca;
-   }
-
-   .login_area {
-       display: flex;
-       align-items: center;
-       gap: 12px;
-   }
-
-   .pata {
-       height: 33px;
-       width: auto;
-   }
-
-   .titulo {
-       color: #AA336A;
-       font-size: 24px;
-       margin: 0;
-   }
-
-   #sair {
-       background-color: #e6caca;
-       height: 36px;
-       padding: 0 20px;
-       border-radius: 5px;
-       border: 1px solid #AA336A;
-       color: #AA336A;
-       font-weight: bold;
-       cursor: pointer;
-       transition: background-color 0.2s;
-
-       text-decoration: none;
-       padding-top: 5px;
-   }
-
-   #sair:hover {
-       background-color: #AA336A;
-       color: white;
-   }
-
-   #login {
-       background-color: #e6caca;
-       height: 36px;
-       padding: 0 20px;
-       border-radius: 5px;
-       border: 1px solid #AA336A;
-       color: #AA336A;
-       font-weight: bold;
-       cursor: pointer;
-       transition: background-color 0.2s;
-       text-decoration: none;
-       padding-top: 5px;
-
-   }
-
-   #login:hover {
-       background-color: #AA336A;
-       color: white;
-   }
-
-
-   .frase {
-       background-color: white;
-       padding: 10px 20px;
-       max-width: 1100px;
-       margin: 0 auto 20px auto;
-   }
-
-   .titulo2 {
-       color: #AA336A;
-       font-size: clamp(28px, 5vw, 40px);
-       margin: 0 0 8px 0;
-   }
-
-   .subtitulo2 {
-       font-size: clamp(16px, 3vw, 20px);
-       color: #444;
-       margin: 0;
-   }
-
-   .visualizar_animais {
-       background-color: #e6caca;
-       padding: 20px;
-       margin-top: 10px;
-   }
-
-   .container-filtros {
-       max-width: 1100px;
-       margin: 0 auto;
-   }
-
-   .tituloPrincipal {
-       font-size: clamp(24px, 4vw, 30px);
-       color: #AA336A;
-       margin: 0 0 15px 0;
-   }
-
-   .buscar {
-       display: flex;
-       flex-wrap: wrap;
-       gap: 10px;
-       align-items: center;
-   }
-
-   .pesquisa {
-       flex: 1 1 250px;
-       padding: 12px 16px;
-       border: 1px solid #AA336A;
-       border-radius: 5px;
-       font-size: 14px;
-       outline: none;
-   }
-
-   .botoesFiltro {
-       display: flex;
-       gap: 8px;
-       flex-wrap: wrap;
-   }
-
-   .tipos {
-       height: 42px;
-       padding: 0 16px;
-       border-radius: 5px;
-       border: 1px solid #AA336A;
-       background-color: #FFFDD0;
-       color: #AA336A;
-       font-weight: bold;
-       cursor: pointer;
-       transition: all 0.2s;
-   }
-
-   .tipos:hover {
-       background-color: #AA336A;
-       color: white;
-   }
-
-   .imagens_animais {
-       background-color: #e6caca;
-       min-height: 400px;
-       padding: 30px 20px;
-       padding-left: max(20px, calc((100% - 1100px) / 2));
-       padding-top: 40px;
-       display: flex;
-       flex-wrap: wrap;
-       justify-content: center;
-       align-items: stretch;
-       gap: 25px;
-       width: 100%;
-   }
-
-   .grade_animais {
-       display: flex;
-       flex-wrap: wrap;
-       gap: 20px;
-       justify-content: center;
-       padding: 20px;
-   }
-
-
-
-   .aba_animal {
-       position: relative;
-       width: 350px;
-       max-width: 100%;
-       background-color: #f6f5e3;
-       border-radius: 5px;
-       overflow: hidden;
-       display: flex;
-       flex-direction: column;
-       border: 1px solid #882854;
-
-   }
-
-   .foto_animal {
-       width: 100%;
-       height: 220px;
-       object-fit: cover;
-       display: block;
-   }
-
-   .info_animal {
-       padding: 16px;
-       display: flex;
-       flex-direction: column;
-       gap: 4px;
-       justify-content: center;
-       flex: 1;
-   }
-
-
-   .info_animal p,
-   h3 {
-       margin: 0;
-       font-size: 18px;
-       color: #333333;
-   }
-
-   .painelOng {
-       max-width: 1100px;
-       margin: 30px auto;
-       padding: 20px;
-       background-color: #FFFDD0;
-       border: 1px solid #e6caca;
-       border-radius: 5px;
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-       flex-wrap: wrap;
-       gap: 15px;
-       color: #882854;
-   }
-
-   .painelOng a {
-       background-color: #AA336A;
-       color: white;
-       text-decoration: none;
-       padding: 10px 20px;
-       border-radius: 3px;
-       font-weight: bold;
-       transition: background-color 0.2s;
-   }
-
-   .painelOng a:hover {
-       background-color: #882854;
-   }
-
-   .info_aba {
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-   }
-
-
-   .botao_solicitacao {
-       margin-top: 10px;
-       background-color: #AA336A;
-       color: white;
-       border: none;
-       padding: 10px;
-       border-radius: 5px;
-       font-weight: bold;
-       cursor: pointer;
-       transition: background-color 0.2s;
-       width: 100%;
-       margin: auto;
-   }
-
-   .botao_solicitacao:hover {
-       background-color: #882854;
-   }
-
-   .botao_excluir {
-       position: absolute;
-       top: 10px;
-       right: 10px;
-       background-color: rgba(255, 255, 255, 0.9);
-       color: #d9534f;
-       border: 1px solid #d9534f;
-       width: 30px;
-       height: 30px;
-       border-radius: 5px;
-       font-size: 18px;
-       font-weight: bold;
-       cursor: pointer;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       text-decoration: none;
-   }
-
-
-
-   .botao_excluir:hover {
-       background-color: #d9534f;
-       color: white;
-   }
-
-   .botao_favorito {
-       background: none;
-       border: none;
-       cursor: pointer;
-       padding: 4px;
-       display: flex;
-       align-items: center;
-   }
-
-   .botao_favorito img {
-       height: 22px;
-       width: 22px;
-   }
-
-   .fazerLogin {
-       width: 280px;
-       background-color: #FFFDD0;
-       border: 2px solid #AA336A;
-       border-radius: 5px;
-       padding: 20px;
-       position: fixed;
-       top: 50%;
-       left: 50%;
-       transform: translate(-50%, -50%);
-       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-       z-index: 1000;
-       display: none;
-   }
-
-   .fazerLogin label,
-   .fazerLogin input,
-   .fazerLogin button {
-       display: block;
-       width: 100%;
-       margin-bottom: 10px;
-   }
-
-   .criarConta {
-       width: 280px;
-       background-color: #FFFDD0;
-       border: 2px solid #AA336A;
-       border-radius: 5px;
-       padding: 20px;
-       position: fixed;
-       top: 50%;
-       left: 50%;
-       transform: translate(-50%, -50%);
-       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-       z-index: 1000;
-       display: none;
-   }
-
-   .criarConta label,
-   .criarConta input,
-   .criarConta button {
-       display: block;
-       width: 100%;
-       margin-bottom: 10px;
-   }
-
-   .criarConta input,
-   .fazerLogin input {
-       border: 1px solid #AA336A;
-
-
-   }
-
-   .fazerLogin.ativo {
-       display: block;
-   }
-
-   .criarConta.ativo {
-       display: block;
-   }
-
-   .loginOK,
-   .criar_contaTutor,
-   .botaoConta {
-       background-color: #e6caca;
-       height: 36px;
-       padding: 0 20px;
-       border: 1px solid #AA336A;
-       color: #AA336A;
-       font-weight: bold;
-       cursor: pointer;
-       transition: background-color 0.2s;
-   }
-
-   .loginOK:hover,
-   .criar_contaTutor:hover,
-   .botaoConta:hover {
-       background-color: #AA336A;
-       color: white;
-   }
-
-
-
-   #sairConta,
-   #sairLogin {
-
-       width: 28px;
-       height: 28px;
-       color: #AA336A;
-       background-color: #FFFDD0;
-       border: none;
-       border-radius: 5px;
-       cursor: pointer;
-       margin-left: auto;
-   }
-
-   #sairLogin:hover,
-   #sairConta:hover {
-       background-color: #882854;
-       color: #FFFDD0;
-   }
-
-
-   #tela {
-       height: 100vh;
-       display: none;
-       position: fixed;
-       left: 0;
-       top: 0;
-       width: 100vw;
-       background-color: rgba(0, 0, 0, 0.5);
-
-   }
-
-   #mensagem {
-       text-align: center;
-       margin-top: 10px;
-       font-weight: bold;
-   }
-
-   .sucesso {
-       color: green;
-       text-align: center;
-   }
-
-   .erro {
-       color: red;
-       text-align: center;
-   }
-
-
-   .opcONG {
-       background-color: #e4bcbc;
-       width: 90%;
-       height: 100px;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       gap: 10px;
-       border-radius: 3px;
-       padding: 10px;
-
-
-   }
-
-   .opcONG a {
-       text-align: center;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-   }
-
-
-   .painelOng h1 {
-
-       margin-left: 5px;
-       font-size: 35px;
-       margin-bottom: 6px;
-   }
-
-
-
-   /* RESPONSIVIDADE */
-
-   /* Tablets */
-   @media (max-width: 900px) {
-
-       .banner {
-           padding: 12px 20px;
-       }
-
-       .frase {
-           padding: 10px 25px;
-       }
-
-       .visualizar_animais {
-           padding: 20px;
-       }
-
-       .imagens_animais {
-           gap: 18px;
-           padding: 15px;
-       }
-
-       .aba_animal {
-           width: 280px;
-           max-width: 45%;
-           margin: 0;
-       }
-
-       .foto_animal {
-           height: 200px;
-       }
-
-       .painelOng {
-           margin: 20px;
-       }
-
-   }
-
-
-   .alerta_sucesso {
-       max-width: 800px;
-       margin: 20px auto 0 auto;
-       padding: 15px 20px;
-       background-color: #d4edda;
-       color: #155724;
-       border-radius: 8px;
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-       font-weight: bold;
-       font-size: 15px;
-       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-   }
-
-   .alerta_sucesso button {
-       background: none;
-       border: none;
-       color: #155724;
-       font-size: 22px;
-       font-weight: bold;
-       cursor: pointer;
-   }
-
-   @keyframes descerAlerta {
-       from {
-           opacity: 0;
-           transform: translateY(-10px);
-       }
-
-       to {
-           opacity: 1;
-           transform: translateY(0);
-       }
-   }
-
-
-   /* Celulares */
-   @media (max-width: 600px) {
-
-       .banner {
-           min-height: 60px;
-           padding: 10px;
-       }
-
-       .login_area {
-           gap: 7px;
-       }
-
-       .pata {
-           width: 28px;
-           height: 28px;
-       }
-
-       .titulo {
-           font-size: 20px;
-       }
-
-       #login,
-       #sair {
-           height: 34px;
-           padding: 7px 12px;
-           font-size: 13px;
-       }
-
-       .frase {
-           padding: 10px 15px;
-           margin-bottom: 15px;
-       }
-
-       .titulo2 {
-           font-size: 28px;
-       }
-
-       .subtitulo2 {
-           font-size: 15px;
-       }
-
-       .visualizar_animais {
-           padding: 15px;
-       }
-
-       .tituloPrincipal {
-           font-size: 23px;
-       }
-
-       .buscar {
-           flex-direction: column;
-           align-items: stretch;
-       }
-
-       .pesquisa {
-           width: 100%;
-           flex: none;
-       }
-
-       .botoesFiltro {
-           width: 100%;
-           display: flex;
-           gap: 5px;
-       }
-
-       .tipos {
-           flex: 1;
-           padding: 0 8px;
-           font-size: 13px;
-       }
-
-       .imagens_animais {
-           padding: 10px;
-           gap: 15px;
-       }
-
-       .aba_animal {
-           width: 100%;
-           max-width: 350px;
-           margin: 0 auto;
-       }
-
-       .foto_animal {
-           height: 220px;
-       }
-
-       .info_animal {
-           padding: 13px;
-       }
-
-       .info_animal p,
-       .info_animal h3 {
-           font-size: 16px;
-       }
-
-       .botao_solicitacao {
-           padding: 12px;
-       }
-
-       .painelOng {
-           margin: 15px;
-           padding: 15px;
-           flex-direction: column;
-           align-items: stretch;
-       }
-
-       .painelOng h1 {
-           font-size: 24px;
-           margin-left: 0;
-       }
-
-       .painelOng a {
-           text-align: center;
-       }
-
-       .opcONG {
-           width: 100%;
-           height: auto;
-           min-height: 80px;
-           flex-wrap: wrap;
-           padding: 10px;
-       }
-
-       /* Login e cadastro */
-       .fazerLogin,
-       .criarConta {
-           width: calc(100% - 30px);
-           max-width: 350px;
-           max-height: 90vh;
-           overflow-y: auto;
-           padding: 18px;
-       }
-
-       #tela {
-           height: 100%;
-           width: 100%;
-           overflow-y: auto;
-       }
-
-   }
-
-   /* Celulares pequenos */
-   @media (max-width: 380px) {
-
-       .titulo {
-           font-size: 17px;
-       }
-
-       .pata {
-           width: 24px;
-           height: 24px;
-       }
-
-       #login,
-       #sair {
-           padding: 6px 9px;
-           font-size: 12px;
-       }
-
-       .titulo2 {
-           font-size: 24px;
-       }
-
-       .tipos {
-           font-size: 12px;
-           padding: 0 5px;
-       }
-
-       .foto_animal {
-           height: 180px;
-       }
-
-   }
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    background-color: rgb(255, 255, 255);
+}
+
+.pagina {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.rodape {
+    margin-top: auto;
+    background-color: #FFFDD0;
+    border-top: 1px solid #e6caca;
+    color: #AA336A;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 16px;
+}
+
+.banner {
+    background-color: #FFFDD0;
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e6caca;
+}
+
+.login_area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pata {
+    height: 33px;
+    width: auto;
+}
+
+.titulo {
+    color: #AA336A;
+    font-size: 30px;
+    margin: 0;
+}
+
+#sair,
+#login {
+    background-color: #e6caca;
+    height: 36px;
+    padding: 0 20px;
+    border-radius: 5px;
+    border: 1px solid #AA336A;
+    color: #AA336A;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sair:hover,
+#login:hover {
+    background-color: #AA336A;
+    color: white;
+}
+
+.frase {
+    background-color: white;
+    padding: 10px 20px;
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.titulo2 {
+    color: #AA336A;
+    font-size: clamp(28px, 6vw, 50px);
+    margin: 0 0 8px 0;
+}
+
+.subtitulo2 {
+    font-size: clamp(18px, 3.5vw, 30px);
+    color: #444;
+    margin: 0;
+}
+
+.visualizar_animais {
+    background-color: #e6caca;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.container-filtros {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tituloPrincipal {
+    font-size: clamp(24px, 4vw, 30px);
+    color: #AA336A;
+    margin: 0 0 15px 0;
+}
+
+.buscar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.pesquisa {
+    flex: 1 1 250px;
+    padding: 12px 16px;
+    border: 1px solid #AA336A;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+.botoesFiltro {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tipos {
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 5px;
+    border: 1px solid #AA336A;
+    background-color: #FFFDD0;
+    color: #AA336A;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tipos:hover {
+    background-color: #AA336A;
+    color: white;
+}
+
+.imagens_animais {
+    background-color: #e6caca;
+    min-height: 400px;
+    padding: 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+}
+
+.grade_animais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.aba_animal {
+    position: relative;
+    width: 350px;
+    max-width: 100%;
+    background-color: #f6f5e3;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #882854;
+}
+
+.foto_animal {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.info_animal {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+    flex: 1;
+}
+
+.info_animal p,
+h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333333;
+}
+.painelOng {
+    background-color: #FFFDD0;
+    width: calc(100% - 40px);
+    max-width: 100%;
+    margin: 25px auto;
+    padding: 25px 28px; 
+    border: 1px solid #e6caca;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #882854;
+}
+
+
+.foto_animal {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+.painelOng a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #AA336A;
+    color: white;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(170, 51, 106, 0.2);
+}
+
+.painelOng a:hover {
+    background-color: #882854;
+        transform: translateY(-2px);
+
+}
+.painelOng div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 14px;
+    width: 100%;
+}
+
+.info_aba {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.botao_solicitacao {
+    margin-top: 12px;
+    background-color: #AA336A;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.botao_solicitacao:hover {
+    background-color: #882854;
+}
+
+.botao_excluir {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #d9534f;
+    border: 1px solid #d9534f;
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.botao_excluir:hover {
+    background-color: #d9534f;
+    color: white;
+}
+
+.botao_favorito {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.botao_favorito img {
+    height: 24px;
+    width: 24px;
+}
+
+.fazerLogin,
+.criarConta {
+    width: 90%;
+    max-width: 320px;
+    background-color: #FFFDD0;
+    border: 2px solid #AA336A;
+    border-radius: 5px;
+    padding: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: none;
+}
+
+.fazerLogin label,
+.fazerLogin input,
+.fazerLogin button,
+.criarConta label,
+.criarConta input,
+.criarConta button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.criarConta input,
+.fazerLogin input {
+    border: 1px solid #AA336A;
+    padding: 8px;
+    font-size: 16px;
+}
+
+.fazerLogin.ativo,
+.criarConta.ativo {
+    display: block;
+}
+
+.loginOK,
+.criar_contaTutor,
+.botaoConta {
+    background-color: #e6caca;
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid #AA336A;
+    color: #AA336A;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.loginOK:hover,
+.criar_contaTutor:hover,
+.botaoConta:hover {
+    background-color: #AA336A;
+    color: white;
+}
+
+#sairConta,
+#sairLogin {
+    width: 32px;
+    height: 32px;
+    color: #AA336A;
+    background-color: #FFFDD0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: auto;
+    font-weight: bold;
+}
+
+#sairLogin:hover,
+#sairConta:hover {
+    background-color: #882854;
+    color: #FFFDD0;
+}
+
+#tela {
+    display: none;
+}
+
+/*parte "por que adotar?" */
+.porque_adotar {
+      width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 0 20px;
+}
+
+.titulo_porque {
+    color: #AA336A;
+    font-size: 40px;
+    text-align: left;
+    margin: 0 0 20px 0;
+    font-weight: bold;
+}
+
+.card_porque {
+    background-color: #f3f2db;
+    border: 2px solid #AA336A; 
+    border-radius: 10px;
+    padding: 16px 28px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 100%; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card_porque:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(170, 51, 106, 0.08);
+}
+
+.img-porque {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+}
+
+
+.texto_porque p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #333333;
+}
+
+.texto_porque .destaque_porque {
+    color: #AA336A;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+/* (Telas até 768px) */
+@media (max-width: 768px) {
+    .porque_adotar {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .card_porque {
+        padding: 14px 16px;
+        gap: 14px;
+    }
+
+    .img-porque {
+        width: 85px;
+        height: 85px;
+    }
+
+    .texto_porque .destaque_porque {
+        font-size: 15px;
+    }
+
+    .texto_porque p {
+        font-size: 14px;
+        line-height: 1.35;
+    }
+}
+
+
+
+/* (Telas até 768px)*/
+@media (max-width: 768px) {
+    .banner {
+        padding: 10px 15px;
+        margin-bottom: 20px;
+    }
+
+    .titulo {
+        font-size: 24px;
+    }
+
+    .pata {
+        height: 26px;
+    }
+
+    .botoesFiltro {
+        width: 100%;
+    }
+
+    .tipos {
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .imagens_animais,
+    .grade_animais {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .aba_animal {
+        width: 100%;
+    }
+
+    .painelOng,
+    .painelOng div {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .painelOng {
+        margin: 20px 15px;
+        width: auto;
+        text-align: center;
+    }
+
+    .painelOng a {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        line-height: 1.3;
+    }
+}
