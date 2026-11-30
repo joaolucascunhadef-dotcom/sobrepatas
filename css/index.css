@@ -415,7 +415,14 @@ h3 {
 
 #tela {
     display: none;
+    position: fixed;
+  inset: 0; 
+  background-color: rgba(0, 0, 0, 0.7); 
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;  
 }
+
 
 /*parte "por que adotar?" */
 .porque_adotar {

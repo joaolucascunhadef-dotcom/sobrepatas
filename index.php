@@ -43,9 +43,9 @@ $resultado = mysqli_query($conexao, $sql);
         <header class="banner">
             <?php if (!empty($mensagem)): ?>
                 <div id="alerta_mensagem" class="alerta_sucesso"
-                    style="color: white; background-color: <?php echo $corMensagem === 'green' ? '#28a745' : '#dc3545'; ?>; border-radius: 4px;">
+                    style="back-groundcolor:white; color: <?php echo $corMensagem === 'green' ? '#28a745' : '#dc3545'; ?>; border-radius: 4px;">
                     <span><?php echo htmlspecialchars($mensagem); ?></span>
-                    <button type="button" onclick="this.parentElement.style.display='none'"> X </button>
+                  
                 </div>
             <?php endif; ?>
 
@@ -140,44 +140,44 @@ $resultado = mysqli_query($conexao, $sql);
                     <a href="solicitacoes.php">Solicitações de adoção</a> <!-- Novo link -->
 
                 </div>
-                <footer class="rodape">
-                    Sobre patas 2026 - Todos os direitos reservados
-                </footer>
 
-            </div>
-            <section class="porque_adotar">
-                <h2 class="titulo_porque">Por que adotar?</h2>
 
-                <div class="card_porque">
-                    <img src="uploads/moca.png" alt="Mulher abraçando um cachorro" class="img-porque">
-                    <div class="texto_porque">
-                        <p class="destaque_porque">Nesse exato momento,</p>
-                        <p>existem milhares de doguinhos e gatinhos esperando um humano para chamar de seu.</p>
-                    </div>
+            <?php endif; ?>
+
+            <footer class="rodape">
+                Sobre patas 
+            </footer>
+
+        </div>
+        <section class="porque_adotar">
+            <h2 class="titulo_porque">Por que adotar?</h2>
+
+            <div class="card_porque">
+                <img src="uploads/moca.png" alt="Mulher abraçando um cachorro" class="img-porque">
+                <div class="texto_porque">
+                    <p class="destaque_porque">Nesse exato momento,</p>
+                    <p>existem milhares de doguinhos e gatinhos esperando um humano para chamar de seu.</p>
                 </div>
+            </div>
 
 
-                <div class="card_porque">
-                    <img src="uploads/moco.png" alt="Homem fazendo carinho em um gato" class="img-porque">
-                    <div class="texto_porque">
-                        <p class="destaque_porque">E não há recompensa maior</p>
-                        <p>do que vê-los se tornando aquela coisinha alegre e saudável depois de uma boa dose de cuidado e
-                            carinho.</p>
-                    </div>
-                    </div>
+            <div class="card_porque">
+                <img src="uploads/moco.png" alt="Homem fazendo carinho em um gato" class="img-porque">
+                <div class="texto_porque">
+                    <p class="destaque_porque">E não há recompensa maior</p>
+                    <p>do que vê-los se tornando aquela coisinha alegre e saudável depois de uma boa dose de cuidado e
+                        carinho.</p>
+                </div>
+            </div>
 
-                    <div class="card_porque">
-                        <img src="uploads/moca2.png" alt="Moça com cachorro" class="img-porque">
-                        <div class="texto_porque">
-                            <p class="destaque_porque">Pensando bem, a pergunta é outra:</p>
-                            <p>se você pode mudar o destino de um animal de rua, por que não faria isso?</p>
-                        </div>
-                    </div>
-            </section>
-
-        <?php endif; ?>
-
-
+            <div class="card_porque">
+                <img src="uploads/moca2.png" alt="Moça com cachorro" class="img-porque">
+                <div class="texto_porque">
+                    <p class="destaque_porque">Pensando bem, a pergunta é outra:</p>
+                    <p>se você pode mudar o destino de um animal de rua, por que não faria isso?</p>
+                </div>
+            </div>
+        </section>
 
         <div id="tela">
             <form id="formLogin" method="POST" action="login.php">
@@ -197,7 +197,7 @@ $resultado = mysqli_query($conexao, $sql);
             </form>
 
 
-            <for m method="POST" action="cadastrar.php">
+            <form method="POST" action="cadastrar.php">
                 <div class="criarConta">
                     <button type="button" id="sairConta">X</button>
 
@@ -223,7 +223,7 @@ $resultado = mysqli_query($conexao, $sql);
                     <label for="senhaC2">Confirme sua senha:</label>
                     <input type="password" class="senhaC2" name="senhaC2" required>
 
-                    <button type="button" class="botaoConta" title="botaoConta">Criar conta</button>
+                    <button type="submit" class="botaoConta" title="botaoConta">Criar conta</button>
 
                 </div>
                 </form>

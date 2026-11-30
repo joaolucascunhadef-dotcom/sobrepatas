@@ -2,11 +2,11 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: 'Arial Narrow', Arial, sans-serif;
 }
 
 body {
-    background-color: #fdfbf7;
+    background-color: #eed5d8;
     color: #333;
     padding: 30px 15px;
 }

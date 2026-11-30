@@ -33,10 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data_hora_agora = date('d/m/Y H:i');
     $status = 'Pendente';
 
-    // Insere na tabela SOLICITACAO
-    // Obs: funcionario_ong_pessoa_id vai como NULL pois nenhum funcionário analisou ainda
+    // Pega o ID do funcionário que cadastrou o animal
+    $funcionario_id = intval($animal['funcionario_ong_pessoa_id']);
+
+    // Insere na tabela SOLICITACAO vinculando ao funcionário responsável pelo animal
     $sqlSolicitacao = "INSERT INTO solicitacao (animal_id, data_solicitacao, funcionario_ong_pessoa_id, observacao, status, tutor_animal_pessoa_id) 
-                       VALUES ($animal_id, '$data_hoje', NULL, '$observacao', '$status', $tutor_id)";
+                       VALUES ($animal_id, '$data_hoje', $funcionario_id, '$observacao', '$status', $tutor_id)";
 
     if (mysqli_query($conexao, $sqlSolicitacao)) {
         // Pega o ID da solicitação que acabou de ser criada

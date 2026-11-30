@@ -62,7 +62,7 @@ $resultado = mysqli_query($conexao, $sql);
 </head>
 
 <body>
-    <div style="width: 95%; max-width: 1150px; margin: 30px auto;">
+    <div style="width: 95%; max-width: 1150px; margin: 30px auto; border: 2px solid #882850; border-radius: 8px; padding: 10px; background-color: azure;">
         <h2>Solicitações de adoção</h2>
         <button class="voltar">
             <a href="index.php">Voltar para o início</a>
@@ -85,7 +85,7 @@ $resultado = mysqli_query($conexao, $sql);
             <tbody>
                 <?php while ($row = mysqli_fetch_assoc($resultado)) { ?>
                     <tr>
-                        <td style="background-color: #f3d1dc; color: #882854;"><?php echo $row['id']; ?></td>
+                        <td style="background-color: #dfeac2; color: #882854;"><?php echo $row['id']; ?></td>
                         <td><?php echo $row['data_solicitacao']; ?></td>
                         <td><?php echo $row['animal_nome']; ?> (<?php echo $row['raca']; ?>)</td>
                         <td><?php echo $row['tutor_nome']; ?></td>
