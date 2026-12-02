@@ -75,7 +75,7 @@ session_start();
                     </p>
                     <p>
                         <label for="foto">Foto:</label>
-                        <input type="file" name="foto" id="foto" accept="image/*" class="input">
+                        <input type="file" name="foto" id="foto" accept="image/*" class="input" required>
                     </p>
                     <p>
                         <label for="descricao">Descrição:</label>

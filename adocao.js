@@ -3,11 +3,12 @@ function abrirTelaLogin() {
     const divLogin = document.querySelector('.fazerLogin');
     const tela = document.getElementById('tela');
 
-    if (tela && divLogin) {
-        tela.style.display = "block";
-        divLogin.style.display = "block";
-    }
+    // Exibe a tela de fundo e a janela de login
+    tela.style.display = "block";
+    divLogin.style.display = "block";
+
 }
+
 
 function configurarLogin() {
     const botaoLogin = document.getElementById('login');
@@ -16,18 +17,16 @@ function configurarLogin() {
     const sairLogin = document.getElementById('sairLogin');
 
     if (botaoLogin) {
-        botaoLogin.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (tela) tela.style.display = "block";
-            if (divLogin) divLogin.style.display = "block";
+        botaoLogin.addEventListener('click', function () {
+            tela.style.display = "block";
+            divLogin.style.display = "block";
         });
     }
 
     if (sairLogin) {
-        sairLogin.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (tela) tela.style.display = "none";
-            if (divLogin) divLogin.style.display = "none";
+        sairLogin.addEventListener('click', function () {
+            tela.style.display = "none";
+            divLogin.style.display = "none";
         });
     }
 }
@@ -39,74 +38,77 @@ const botaoAbrirConta = document.querySelector('.criar_contaTutor');
 const sairConta = document.getElementById('sairConta');
 const divCriarConta = document.querySelector('.criarConta');
 
-if (botaoAbrirConta) {
-    botaoAbrirConta.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (divCriarConta) divCriarConta.style.display = "block";
-        const divLogin = document.querySelector('.fazerLogin');
-        if (divLogin) divLogin.style.display = "none";
-        const tela = document.getElementById('tela');
-        if (tela) tela.style.display = "block";
-    });
-}
+// Exibe a tela de fundo e a janela de criar conta ao clicar no botão "Criar Conta"
+botaoAbrirConta.addEventListener('click', function () {
+    divCriarConta.style.display = "block";
+    const divLogin = document.querySelector('.fazerLogin');
+    divLogin.style.display = "none";
+    const tela = document.getElementById('tela');
+    tela.style.display = "block";
+});
 
-if (sairConta) {
-    sairConta.addEventListener('click', function () {
-        const tela = document.getElementById('tela');
-        if (tela) tela.style.display = "none";
-        if (divCriarConta) divCriarConta.style.display = "none";
-        abrirTelaLogin();
-    });
-}
+
+// Fecha a janela de criar conta e volta para a tela de login ao clicar no botão "Sair"
+sairConta.addEventListener('click', function () {
+    const tela = document.getElementById('tela');
+    tela.style.display = "none";
+    divCriarConta.style.display = "none";
+    abrirTelaLogin();
+});
+
 
 // 3. Carregar favoritos salvos no localStorage ao abrir a página
+
+// Verifica se o botão de favorito tem um ID e se o item correspondente no localStorage está definido como 'true'.
 document.querySelectorAll('.botao_favorito').forEach(function (botao) {
     if (botao.id && localStorage.getItem(botao.id) === 'true') {
         const imagem = botao.querySelector('img');
-        if (imagem) {
-            imagem.setAttribute('src', 'uploads/estrelaFav.png');
-            imagem.alt = 'Desfavoritar';
-        }
+        imagem.src = 'uploads/estrelaFav.png'; imagem.alt = 'Desfavoritar';
+
         botao.title = 'Desfavoritar';
     }
 });
 
 // 4. Favoritar e salvar no localStorage ao clicar na estrela
-document.addEventListener('click', function (e) {
-    const botao = e.target.closest('.botao_favorito');
+document.querySelectorAll('.botao_favorito').forEach(function (botao) {
 
-    if (botao) {
+    botao.addEventListener('click', function () {
+
         const imagem = botao.querySelector('img');
         const srcAtual = imagem.getAttribute('src');
 
         if (srcAtual === 'uploads/estrela.png') {
-            imagem.setAttribute('src', 'uploads/estrelaFav.png');
+            imagem.src = 'uploads/estrelaFav.png';
             imagem.alt = 'Desfavoritar';
             botao.title = 'Desfavoritar';
 
-            if (botao.id) {
-                localStorage.setItem(botao.id, 'true');
-            }
+            // Salva o estado (true) de favorito no localStorage usando o ID do botão 
+            localStorage.setItem(botao.id, 'true');
+
         } else {
-            imagem.setAttribute('src', 'uploads/estrela.png');
+            imagem.src = 'uploads/estrela.png';
             imagem.alt = 'Favoritar';
             botao.title = 'Favoritar';
 
-            if (botao.id) {
-                localStorage.removeItem(botao.id);
-            }
+            localStorage.removeItem(botao.id);
         }
-    }
+
+    });
+
 });
 
 // 5. Barra de pesquisa (por nome ou raça)
 const inputPesquisa = document.getElementById('pesquisa');
 if (inputPesquisa) {
-    inputPesquisa.addEventListener('input', function (e) {
-        const termo = e.target.value.toLowerCase();
+    inputPesquisa.addEventListener('input', function () {
+
+        const termo = this.value.toLowerCase();
+
         const todosCards = document.querySelectorAll('.aba_animal');
 
         todosCards.forEach(function (card) {
+
+            // Obtém o nome e a raça do animal do card, convertendo para minúsculas para comparação
             const nome = card.querySelector('.nome_animal').textContent.toLowerCase();
             const raca = card.querySelector('.raca_animal').textContent.toLowerCase();
 
@@ -119,57 +121,69 @@ if (inputPesquisa) {
     });
 }
 
+
 // 6. Filtrar por tipo (Todos, Gatos, Cães)
 const botoesFiltro = document.querySelectorAll('.tipos');
-botoesFiltro.forEach(function (botao) {
-    botao.addEventListener('click', function () {
-        const categoria = botao.textContent.trim().toLowerCase();
+
+botoesFiltro.forEach(function (botaoDaVez) {
+
+    botaoDaVez.addEventListener('click', function () {
+
+        const categoria = botaoDaVez.textContent.trim().toLowerCase();
+
         const todosCards = document.querySelectorAll('.aba_animal');
 
-        todosCards.forEach(function (card) {
-            const tipoCard = card.getAttribute('data-tipo');
+        todosCards.forEach(function (animalDaVez) {
+
+            const tipoCard = animalDaVez.getAttribute('tipo_animal');
 
             if (categoria === 'todos') {
-                card.style.display = 'flex';
+                animalDaVez.style.display = 'flex';
+
             } else if (categoria === 'gatos' && tipoCard === 'gato') {
-                card.style.display = 'flex';
+                animalDaVez.style.display = 'flex';
+
             } else if (categoria === 'cães' && tipoCard === 'cao') {
-                card.style.display = 'flex';
+                animalDaVez.style.display = 'flex';
+
             } else {
-                card.style.display = 'none';
+                animalDaVez.style.display = 'none';
             }
+
         });
+
+    });
+
+});
+
+
+//7. Verificar se o usuário está logado ao solicitar adoção
+// Seleciona todos os botões de adoção da página
+const botaoAdotar = document.querySelectorAll('.botao_solicitacao');
+
+botaoAdotar.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+        // Verifica se o usuário está logado
+        if (typeof usuarioLogado !== 'undefined' && usuarioLogado === true) {
+            // Pega o ID usando 'this' (o botão que foi clicado)
+            const idAnimal = this.getAttribute('id_animal');
+
+            // Redireciona para a página de solicitação de adoção com o ID do animal
+            window.location.href = 'solicitar.php?id=' + idAnimal;
+        } else {
+            abrirTelaLogin();
+            const msgLogin = document.getElementById('msgLogin');
+            msgLogin.textContent = 'Faça login ou crie uma conta para adotar um animal.';
+            msgLogin.style.color = '#AA336A';
+
+        }
     });
 });
 
-//7. Verificar se o usuário está logado ao solicitar adoção
-document.addEventListener('click', function (e) {
-    const botaoAdotar = e.target.closest('.botao_solicitacao');
-
-    if (botaoAdotar) {
-        // Verifica a variável que o PHP enviou no index.php
-        if (typeof usuarioLogado !== 'undefined' && usuarioLogado === true) {
-            // Usuário ESTÁ logado: pega o ID do animal e redireciona para solicitar.php
-            const idAnimal = botaoAdotar.getAttribute('data_id');
-            window.location.href = `solicitar.php?id=${idAnimal}`;
-        } else {
-            // Usuário NÃO está logado: abre a tela de login
-            abrirTelaLogin();
-            // Opcional: exibe um aviso dentro da janela de login
-            const msgLogin = document.getElementById('msgLogin');
-            if (msgLogin) {
-                msgLogin.textContent = 'Faça login ou crie uma conta para adotar um animal.';
-                msgLogin.style.color = '#AA336A';
-            }
-        }
-    }
-});
-
-
-//8. sumir mensagen de sucesso na adoçao
+// 8. Sumir mensagem de sucesso na adoção
 const alertaMensagem = document.getElementById('alerta_mensagem');
-if (alertaMensagem) {
-    setTimeout(() => {
-        alertaMensagem.style.display = 'none';
-    }, 7000);
-}
+
+setTimeout(() => {
+    alertaMensagem.style.display = 'none';
+}, 7000);
+

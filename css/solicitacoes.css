@@ -2,215 +2,200 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 body {
     background-color: #eed5d8;
-    color: #333;
-    padding: 30px 15px;
-}
-
-.container_painel {
-    max-width: 1100px;
-    margin: 0 auto;
-    background: #fff;
-    padding: 30px;
-    border-radius: 14px;
-    border: 1px solid #eadfd5;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-}
-
-.topo_painel {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 18px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #f3d1dc;
-    flex-wrap: wrap;
-    gap: 10px;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
 }
 
-.topo_painel h2 {
-    color: #AA336A;
+body > div {
+    width: 100%;
+    max-width: 1150px;
+    margin: 20px auto;
+    border: 2px solid #882850;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+h2 {
+    color: #882850;
     font-size: 24px;
+    margin-bottom: 15px;
 }
 
- h2 {
-color:#882854;
-font-size: 30px;
-font-family: 'Segoe UI', Arial, sans-serif;
-}
-
-.voltar {
-    background-color: #AA336A;
+.voltar, 
+a[href="index.php"] {
+    background-color: #882850;
     color: white;
     text-decoration: none;
-    padding: 9px 16px;
-    border-radius: 6px;
-    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 13px;
     font-weight: bold;
-    transition: background-color 0.2s;
-    text-decoration: none;
-    border: 1px solid #AA336A;
+    display: inline-block;
+    text-align: center;
 }
 
-.voltar:hover {
-    background-color: #882854;
-}
-
-.voltar a{
-
-    text-decoration: none;
-    color:white;
-}
-
-.tabela_wrapper {
-    overflow-x: auto;
-    background-color: #fff;
-    border: 1px solid #e5d8cc;
-    border-radius: 10px;
+.voltar:hover, 
+a[href="index.php"]:hover {
+    background-color: #6d1f40;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
+    background-color: #ffffff;
+    margin-top: 15px;
 }
 
-thead {
+th {
     background-color: #f9f3e8;
-    color: #AA336A;
-    border-bottom: 1px solid #e5d8cc;
+    color: #882850;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 2px solid #e5d8cc;
 }
 
-th, td {
-    padding: 14px 16px;
+td {
+    padding: 12px;
     border-bottom: 1px solid #f0e6dd;
+    color: #333;
     font-size: 14px;
     vertical-align: middle;
-}
-
-tbody tr:last-child td {
-    border-bottom: none;
 }
 
 tbody tr:hover {
     background-color: #fdf8f2;
 }
 
-.col_id {
-    font-weight: bold;
-    color: #AA336A;
-}
-
-.col_obs {
-    max-width: 220px;
-    color: #444;
-    line-height: 1.5;
-}
-
-.status {
-    background-color: #f3d1dc;
-    color: #AA336A;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 13px;
-    display: inline-block;
-}
-
-.status {
+.form_acoes, 
+td div {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
-.form_acoes {
-    display: flex;
-    gap: 8px;
+td form {
+    display: inline-flex;
+    margin: 0;
+    gap: 6px;
 }
 
-.historico,
-.aprovar,
-.recusar {
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    color: white;
+.historico, 
+.aprovar, 
+.recusar, 
+td a.historico, 
+td button {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
     font-weight: bold;
-    font-size: 13px;
     cursor: pointer;
+    border: none;
     text-decoration: none;
     display: inline-block;
-    transition: background-color 0.2s, opacity 0.2s;
+    text-align: center;
 }
 
-
-.historico {
-    background-color: #AA336A;
+.historico, 
+td a.historico {
+    background-color: #882850;
+    color: white;
 }
 
-.historico:hover {
-    background-color: #882854;
-}
-
-.aprovar {
+.aprovar, 
+button[value="aprovar"] {
     background-color: #10b981;
+    color: white;
 }
 
-.recusar {
+.recusar, 
+button[value="recusar"] {
     background-color: #ef4444;
+    color: white;
 }
 
-.aprovar:hover,
-.recusar:hover {
+.historico:hover, 
+.aprovar:hover, 
+.recusar:hover, 
+td button:hover {
     opacity: 0.85;
 }
 
-.texto_finalizada {
-    color: #777;
-    font-size: 13px;
-    font-style: italic;
+/* Status */
+.status {
+    background-color: #f3d1dc;
+    color: #882850;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 12px;
+    display: inline-block;
 }
-
-
-
-/* Responsividade para Tablets e Celulares */
 @media (max-width: 768px) {
     body {
-        padding: 15px 10px;
+        padding: 10px;
     }
 
-    .container_painel {
-        padding: 18px 15px;
-        border-radius: 10px;
-    }
-
-    .topo_painel {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-    }
-
-    .topo_painel h2 {
+    h2 {
         font-size: 20px;
     }
 
-    .btn_voltar {
+    .voltar {
+        display: block;
         width: 100%;
-        text-align: center;
     }
 
-
-    table {
-        min-width: 750px; /* Evita que as colunas fiquem espremidas */
+    table,
+    thead,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
     }
 
-    th, td {
-        padding: 10px;
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        border: 1px solid #e5d8cc;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 4px 0;
+        background-color: #ffffff;
+    }
+
+    td {
+        text-align: left;
+        padding: 8px 12px;
+        font-size: 13px;
+        border-bottom: 1px solid #f0e6dd;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    .form_acoes {
+        justify-content: flex-start;
+    }
+
+    td button,
+    .historico,
+    .aprovar,
+    .recusar {
+        padding: 8px 12px;
         font-size: 13px;
     }
 }
-

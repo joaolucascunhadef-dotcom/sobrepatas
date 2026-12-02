@@ -1,37 +1,47 @@
 <?php
 session_start();
-include("conexao.php"); 
+include("conexao.php");
 
-// Verifica se o formulário foi enviado
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $emailDigitado = $_POST['email'] ?? '';
-    $senhaDigitada = $_POST['senha'] ?? '';
+// Pega os dados enviados pelo formulário usando isset tradicional
+$emailDigitado = '';
+if (isset($_POST['email'])) {
+    $emailDigitado = $_POST['email'];
+}
 
-    if (!empty($emailDigitado) && !empty($senhaDigitada)) {
-        
-        $sql = "SELECT id, email, senha, tipo FROM pessoa WHERE email = ?";
-        $stmt = mysqli_prepare($conexao, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $emailDigitado);
-        mysqli_stmt_execute($stmt);
-        $resultado = mysqli_stmt_get_result($stmt);
-        $retorno = mysqli_fetch_assoc($resultado);
+$senhaDigitada = '';
+if (isset($_POST['senha'])) {
+    $senhaDigitada = $_POST['senha'];
+}
 
-        if ($retorno && password_verify($senhaDigitada, $retorno['senha'])) {
-            $_SESSION['email'] = $retorno['email'];
-            $_SESSION['usuario_tipo'] = $retorno['tipo'];
-            $_SESSION['id'] = $retorno['id'];
+// Verifica se os campos não estão vazios usando if / else
 
-            $_SESSION['mensagem'] = "Login concluído!";
-            $_SESSION['corMensagem'] = "green";
-        } else {
-            $_SESSION['mensagem'] = "Usuário ou senha incorretos!";
-            $_SESSION['corMensagem'] = "red";
-        }
 
+// Consulta SQL direta usando mysqli_query no estilo tradicional de aula
+$sql = "SELECT id, email, senha, tipo FROM pessoa WHERE email = '$emailDigitado'";
+$resultado = mysqli_query($conexao, $sql);
+
+// Verifica se encontrou o usuário no banco
+
+//Verifica se a um email cadastrado nas linhas da consulta
+// e se a conexao foi feita com sucesso
+if ($resultado && mysqli_num_rows($resultado) > 0) {
+
+    //transforma em um array associativo para pegar os dados do usuário
+    $retorno = mysqli_fetch_assoc($resultado);
+
+    // Verifica se a senha digitada confere com o hash salvo no banco
+    if (password_verify($senhaDigitada, $retorno['senha'])) {
+        $_SESSION['email'] = $retorno['email'];
+        $_SESSION['usuario_tipo'] = $retorno['tipo'];
+        $_SESSION['id'] = $retorno['id'];
+
+        $_SESSION['mensagem'] = "Login concluído com sucesso!";
+        $_SESSION['corMensagem'] = "green";
     } else {
-        $_SESSION['mensagem'] = "Preencha todos os campos!";
-        $_SESSION['corMensagem'] = "orange";
+        $_SESSION['mensagem'] = "Usuário ou senha incorretos!";
+        $_SESSION['corMensagem'] = "red";
     }
+
 }
 
 mysqli_close($conexao);

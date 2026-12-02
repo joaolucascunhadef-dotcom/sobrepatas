@@ -451,7 +451,6 @@ h3 {
     gap: 28px;
     width: 100%; 
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card_porque:hover {
@@ -459,10 +458,10 @@ h3 {
     box-shadow: 0 5px 14px rgba(170, 51, 106, 0.08);
 }
 
-.img-porque {
-    width: 150px;
-    height: 150px;
-    flex-shrink: 0;
+.img_porque {
+    width: 120px;
+    height: 120px;
+   
 }
 
 

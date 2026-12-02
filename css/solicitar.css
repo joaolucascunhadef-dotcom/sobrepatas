@@ -1,60 +1,57 @@
 body {
     background-color: #eed5d8;
     font-family: 'Arial Narrow', Arial, sans-serif;
+    margin: 0;
+    padding: 10px; /* Evita que o conteúdo cole nas bordas em telas muito pequenas */
 }
 
 h2 {
     color: #7a1f48;
-    font-size: 30px
+    font-size: clamp(22px, 5vw, 30px); /* Tamanho fluido que diminui em telas pequenas */
+    text-align: center;
 }
 
 div {
     background-color: #FFFDD0;
     border: 3px solid #7a1f48;
-    margin: auto;
+    margin: 20px auto;
     padding: 20px;
+    width: 100%;
     max-width: 500px;
     border-radius: 8px;
-
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
 }
 
 p {
     font-size: 15px;
-    background-color: #FFFDD0;
-    margin: 2px;
+    margin: 2px 0 10px 0;
     font-family: Georgia, 'Times New Roman', Times, serif;
-    margin-bottom: 10px;
+    background-color: #ffffff;
 }
 
 .infos {
-    padding: 8px;
+    padding: 12px;
     border: 1px solid #7a1f48;
     margin-bottom: 15px;
     background-color: #ffffff;
-
-}
-
-p {
-    background-color: #ffffff;
-
-
+    border-radius: 5px;
 }
 
 .observacaoBloco {
-
-    width: 95%;
-    margin-top: 0;
+    width: 100%; 
     margin-bottom: 15px;
     background-color: #ffffff;
     border-radius: 5px;
-    padding: 8px;
+    padding: 10px;
     box-sizing: border-box;
-
+    font-size: 14px;
 }
 
 .form_solicitar {
     padding: 5px;
     margin-bottom: 5px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .sugestao {
@@ -65,9 +62,8 @@ p {
 }
 
 button {
-
     background-color: #e6caca;
-    height: 36px;
+    height: 40px; 
     padding: 0 20px;
     border-radius: 5px;
     border: 1px solid #AA336A;
@@ -75,18 +71,21 @@ button {
     font-weight: bold;
     cursor: pointer;
     transition: background-color 0.2s;
-    text-decoration: none;
-    padding-top: 5px;
+    width: 100%;
+    max-width: 200px;
+    display: block;
+    margin: 10px auto;
 }
+
 button:hover {
     background-color: #AA336A;
     color: white;
 }
 
 a {
-background-color: #ffffff;
-    height: 20px;
-    padding: 0 20px;
+    background-color: #ffffff;
+    height: auto;
+    padding: 10px 20px;
     border-radius: 5px;
     border: 1px solid #AA336A;
     color: #AA336A;
@@ -94,13 +93,27 @@ background-color: #ffffff;
     cursor: pointer;
     transition: background-color 0.2s;
     text-decoration: none;
-    padding-top: 5px;
-    width:15%;
-    text-align: center;
-
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    margin: 10px auto; 
+    box-sizing: border-box;
 }
 
 a:hover {
     background-color: #AA336A;
     color: white;
+}
+
+/* Ajustes automáticos para telas menores */
+@media (max-width: 600px) {
+    div {
+        padding: 15px;
+        margin: 10px;
+        width: auto;
+    }
+    
+    button, a {
+        max-width: 100%; 
+    }
 }
